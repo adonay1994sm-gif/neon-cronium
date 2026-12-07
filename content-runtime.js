@@ -7466,7 +7466,7 @@ var NeonCampaign = (() => {
   // src/game/audio/combat-sfx.js
   var COMBAT_SFX_VERSION = 3;
   var COMBAT_SFX_SRC = "assets/combat_sfx_atlas_v3.m4a";
-  var COMBAT_SFX_DURATION = 13.25;
+  var COMBAT_SFX_DURATION = 16.35;
   var COMBAT_SFX_VOICE_LIMIT = 8;
   var COMBAT_SFX_GAIN_BUDGET = 0.95;
   var cue = (offsets, duration, gain, priority3, cooldown, polyphony) => Object.freeze({
@@ -7487,7 +7487,15 @@ var NeonCampaign = (() => {
     "atlas-collapse": cue([5.84], 3.6, 0.4, 9, 1, 1),
     "enemy-phaser": cue([9.56], 0.25, 0.17, 2, 0.055, 3),
     "enemy-heavy": cue([9.93], 0.6, 0.26, 5, 0.16, 2),
-    "boss-laser": cue([10.65], 2.6, 0.32, 8, 1, 1)
+    "boss-laser": cue([10.65], 2.6, 0.32, 8, 1, 1),
+    // Sonido propio por cosa (propietario, 17/11/2026): Gemelo, Abanico, Aguja,
+    // escudo de la Égida, roca y restos (balas, minas, bombas y chatarra derribadas).
+    "phaser-twin": cue([13.37], 0.26, 0.15, 1, 0.045, 3),
+    "phaser-scatter": cue([13.75], 0.32, 0.16, 1, 0.06, 3),
+    "phaser-needle": cue([14.19], 0.24, 0.14, 1, 0.045, 3),
+    "shield-hit": cue([14.55], 0.36, 0.21, 3, 0.05, 3),
+    "rock-break": cue([15.03], 0.9, 0.3, 4, 0.08, 2),
+    "debris-break": cue([16.05], 0.3, 0.2, 2, 0.05, 3)
   });
   var COMBAT_BANK = Object.freeze({
     version: COMBAT_SFX_VERSION,

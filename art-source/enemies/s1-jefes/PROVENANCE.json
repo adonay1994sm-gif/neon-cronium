@@ -22,6 +22,16 @@
       "archivo": "baliza_v1.webp",
       "encargo": "camp-art-baliza",
       "paquete": "camp-art-baliza-1.0.0"
+    },
+    {
+      "archivo": "presentacion_atlas_v1.webp",
+      "encargo": "camp-art-jefes-presentacion",
+      "paquete": "encargo-camp-art-jefes-presentacion-v1 (07/12/2026, copia exacta del baúl)"
+    },
+    {
+      "archivo": "presentacion_subguardian_v1.webp",
+      "encargo": "camp-art-jefes-presentacion",
+      "paquete": "encargo-camp-art-jefes-presentacion-v1 (07/12/2026, copia exacta del baúl)"
     }
   ],
   "estado": "EN_REVISION; aceptación artística pendiente del propietario",
@@ -29,6 +39,8 @@
     "atlas_escoltas_v1.webp": "c7f69b178e6d92216f4a9a763ebaf3c9037e13859d39d0f3a9dee9e6e7a6aef3",
     "atlas_furia_v1.webp": "664c92a2380b1df1f38a74b76e197d6b6fa6fdf5ca7bca28242887f76d3a537f",
     "baliza_v1.webp": "73fabd99ed2f0acb7b491abc5f9ecc84eb1208a83d20661b4587e319be27ea4e",
-    "ch03_satelite_v1.webp": "83268130c6b7ec1f81f387682526aedfe308339c2f43383cd38273ef46b2c011"
+    "ch03_satelite_v1.webp": "83268130c6b7ec1f81f387682526aedfe308339c2f43383cd38273ef46b2c011",
+    "presentacion_atlas_v1.webp": "07309ab42a52393c2499547b397c2a069e7f151fa3b3ccab89973226570ba303",
+    "presentacion_subguardian_v1.webp": "74ced123d65665955ca7f56b6160182e3df8efaf5a7cbe67329f62bb27050be3"
   }
 }

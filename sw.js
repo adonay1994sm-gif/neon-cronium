@@ -1,4 +1,4 @@
-const CACHE = "neon-cronium-pre-release-7-2-0-orbital-hud-4";
+const CACHE = "neon-cronium-pre-release-7-2-0-orbital-hud-5";
 const CORE = [
   "assets/menu_hangar_bg_v1.webp",
   "assets/menu_frame_v1.webp",
@@ -27,6 +27,11 @@ const CORE = [
   "assets/ui_toggle_on_v1.webp",
   "assets/ui_select_v1.webp",
   "assets/ui_separator_v1.webp",
+  "assets/ui_boss_bar_frame_v1.webp",
+  "assets/ui_boss_bar_fill_v1.webp",
+  "assets/ui_boss_bar_trail_v1.webp",
+  "assets/boss_card_atlas_v1.webp",
+  "assets/boss_card_subguardian_v1.webp",
   "assets/orbitron_wght_v1.ttf",
   "assets/exo2_latin_wght_v1.woff2",
   "assets/combat_sfx_atlas_v3.m4a",

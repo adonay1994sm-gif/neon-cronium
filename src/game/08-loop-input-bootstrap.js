@@ -85,9 +85,11 @@
     trackFramePace(frameMs);
     // Holding the action thumb uses the existing simulation owner. Weapon
     // cooldown and the rechargeable battery still decide whether a shot fires.
-    if (state !== "playing") resetGameInput();
+    // Entrada del jefe: el mundo se para (update a 0) mientras sale su tarjeta.
+    const bossIntro = typeof bossIntroHolds === "function" && bossIntroHolds(dt);
+    if (state !== "playing" || bossIntro) resetGameInput();
     else if (fireInput && !ui.fire.disabled) fireManualShot();
-    update(dt);
+    update(bossIntro ? 0 : dt);
     if (!legacyRunning) return;
     const servicing = ui.flightDock?.classList.contains("show");
     signalScoreContext(servicing ? "station" : state === "complete" ? "arrival"

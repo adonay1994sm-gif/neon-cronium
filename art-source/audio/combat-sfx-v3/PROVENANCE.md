@@ -34,3 +34,17 @@ esos tres eventos; los CC0 sustituidos quedan en esta carpeta por si se quiere v
 | neon_boom_enemigo.wav | enemigo derribado |
 | neon_boom_jefe.wav | jefe destruido |
 | neon_boom_golpe.wav | golpe a tu casco |
+
+## Ampliación 07/12/2026: sonido propio por cosa
+
+Pedido del propietario (17/11/2026): cada arma, cada tipo de destrucción y el
+escudo con su sonido. No se añaden archivos nuevos: son variantes (cambio de
+tono y filtros de ffmpeg) de los mismos sonidos CC0 de esta carpeta, hechas en
+`scripts/build-combat-sfx-v3.py`:
+
+- `phaser-twin` (Gemelo): `kenney_laser4.mp3` en dos tonos, el segundo 55 ms después.
+- `phaser-scatter` (Abanico): `rubberduck_cannon_01.ogg` + `kenney_laser4.mp3` más grave.
+- `phaser-needle` (Aguja): `kenney_laserLarge_000.ogg` agudo y filtrado.
+- `shield-hit` (escudo de la Égida): `kenney_forceField_000.ogg` agudo + `kenney_impactMetal_002.ogg`.
+- `rock-break` (meteorito): `kenney_lowFrequency_explosion_000.ogg` grave + `starninjas_impact_3.ogg`.
+- `debris-break` (balas, minas, bombas y chatarra derribadas): `starninjas_impact_3.ogg` + `kenney_impactMetal_002.ogg`.

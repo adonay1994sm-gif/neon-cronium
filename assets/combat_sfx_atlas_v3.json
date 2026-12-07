@@ -3,7 +3,7 @@
   "src": "assets/combat_sfx_atlas_v3.m4a",
   "sampleRate": 48000,
   "channels": 1,
-  "duration": 13.25,
+  "duration": 16.35,
   "gap": 0.12,
   "cues": {
     "phaser": {
@@ -137,6 +137,78 @@
       "priority": 8,
       "cooldown": 1,
       "polyphony": 1
+    },
+    "phaser-twin": {
+      "variants": [
+        {
+          "offset": 13.37,
+          "duration": 0.26
+        }
+      ],
+      "gain": 0.15,
+      "priority": 1,
+      "cooldown": 0.045,
+      "polyphony": 3
+    },
+    "phaser-scatter": {
+      "variants": [
+        {
+          "offset": 13.75,
+          "duration": 0.32
+        }
+      ],
+      "gain": 0.16,
+      "priority": 1,
+      "cooldown": 0.06,
+      "polyphony": 3
+    },
+    "phaser-needle": {
+      "variants": [
+        {
+          "offset": 14.19,
+          "duration": 0.24
+        }
+      ],
+      "gain": 0.14,
+      "priority": 1,
+      "cooldown": 0.045,
+      "polyphony": 3
+    },
+    "shield-hit": {
+      "variants": [
+        {
+          "offset": 14.55,
+          "duration": 0.36
+        }
+      ],
+      "gain": 0.21,
+      "priority": 3,
+      "cooldown": 0.05,
+      "polyphony": 3
+    },
+    "rock-break": {
+      "variants": [
+        {
+          "offset": 15.03,
+          "duration": 0.9
+        }
+      ],
+      "gain": 0.3,
+      "priority": 4,
+      "cooldown": 0.08,
+      "polyphony": 2
+    },
+    "debris-break": {
+      "variants": [
+        {
+          "offset": 16.05,
+          "duration": 0.3
+        }
+      ],
+      "gain": 0.2,
+      "priority": 2,
+      "cooldown": 0.05,
+      "polyphony": 3
     }
   }
 }
