@@ -330,3 +330,24 @@ test('a failed source start releases the partially constructed graph and remains
   assert.equal(h.sfx.snapshot().activeVoices, 0); assert.equal(h.sfx.snapshot().ready, true);
   assert.equal(h.calls.sources[0].disconnects, 1);
 });
+
+// Sonido propio por cosa (propietario, 17/11/2026): cada arma y cada tipo de
+// destrucción tienen su sonido; el escudo de la Égida también.
+test('every weapon, break kind and the shield have their own cue in the bank', async () => {
+  const {readFileSync} = await import('node:fs');
+  const flow = readFileSync(new URL('../src/game/03-ui-game-flow.js', import.meta.url), 'utf8');
+  const shots = flow.match(/const WEAPON_SHOT_CUES=(\{[^}]+\})/)[1];
+  const cues = Object.values(Function(`return ${shots}`)());
+  for (const cue of [...cues, 'shield-hit', 'rock-break', 'debris-break', 'enemy-break'])
+    assert.ok(Object.hasOwn(COMBAT_SFX_CUES, cue), cue);
+  assert.equal(new Set(cues).size, 4, 'four weapons, four sounds');
+  const vm = await import('node:vm');
+  const sandbox = vm.createContext({});
+  vm.runInContext(flow.slice(flow.indexOf('  function breakCue(item)'), flow.indexOf('  function fireClassicWeapon()')), sandbox);
+  assert.equal(sandbox.breakCue({type: 'meteor'}), 'rock-break');
+  assert.equal(sandbox.breakCue({type: 'debris'}), 'debris-break');
+  assert.equal(sandbox.breakCue({classicScoutProjectile: true}), 'debris-break');
+  assert.equal(sandbox.breakCue({gaiaMine: true}), 'debris-break');
+  assert.equal(sandbox.breakCue({gaia: {kind: 'raider'}, type: 'enemy'}), 'enemy-break');
+  assert.match(flow, /item\.shieldHits--;addImpactEffect\(item\.x,item\.y,\.6\);combatSound\("shield-hit"/);
+});

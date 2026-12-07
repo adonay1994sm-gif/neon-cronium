@@ -198,7 +198,8 @@ test('the real Phaser trigger makes one sound per accepted discharge, including 
   h.sandbox.classicWeapons = weapons.createClassicWeapons({type:'twin',unlocked:['pulse','twin']});
   assert.equal(h.sandbox.fireClassicWeapon(), true);
   assert.equal(h.sandbox.classicWeapons.projectiles.length, 2);
-  assert.equal(h.calls.sounds.filter(item => item.name === 'phaser').length, 1);
+  // El Gemelo tiene su propio disparo (propietario, 17/11/2026).
+  assert.equal(h.calls.sounds.filter(item => item.name === 'phaser-twin').length, 1);
   assert.equal(h.sandbox.fireClassicWeapon(), false, 'cadence rejects a repeated frame');
   assert.equal(h.calls.sounds.length, 1); assert.equal(h.calls.oscillators.length, 0);
 });

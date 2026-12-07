@@ -1287,6 +1287,14 @@
     return item;
   }
 
+  // Cada arma suena distinta (propietario, 17/11/2026).
+  const WEAPON_SHOT_CUES={pulse:"phaser",twin:"phaser-twin",scatter:"phaser-scatter",needle:"phaser-needle"};
+  // Y cada cosa al romperse: naves, rocas y restos (balas, minas, bombas, chatarra).
+  function breakCue(item) {
+    if(item.classicScoutProjectile||item.gaiaMine||item.gaiaBomb||item.type==="debris"||item.type==="satellite")return "debris-break";
+    if(item.type==="meteor"&&!item.gaia&&!item.classicScout)return "rock-break";
+    return "enemy-break";
+  }
   function fireClassicWeapon() {
     if(!classicWeapons || !spriteReady(SPRITES.atlasVfx))return false;
     if(classicChapterControlsLocked())return false;
@@ -1294,7 +1302,7 @@
     if(!result.accepted)return false;
     ammo=classicWeapons.charges;manualShotCooldown=classicWeapons.cooldown;
     if(typeof classicTutorial!=='undefined')classicTutorial?.observe({type:'fire'});
-    combatSound("phaser");
+    combatSound(WEAPON_SHOT_CUES[classicWeapons.selected]||"phaser");
     cameraKickY=Math.max(cameraKickY,2.5);vibrate(12);updateAmmoHud();return true;
   }
 
@@ -1378,7 +1386,7 @@
       const impact=NeonCampaign.hitClassicProjectile(classicWeapons,shot.id,item.id);
       if(!impact.accepted)continue;
       // El escudo de la Égida recibe el disparo antes que el casco (plan F3b).
-      if(item.shieldHits>0){item.shieldHits--;addImpactEffect(item.x,item.y,.6);combatSound("impact-metal",item.x);continue;}
+      if(item.shieldHits>0){item.shieldHits--;addImpactEffect(item.x,item.y,.6);combatSound("shield-hit",item.x);continue;}
       item.hp=Math.max(0,(item.hp??1)-impact.damage);
       const destroyed=item.hp<=1e-8;
       animateScoutHit(item,destroyed);
@@ -1391,7 +1399,7 @@
       // derribadas guardan el chispazo pequeño (revisión del PR #74).
       else if((shot.weapon==="pulse"||shot.weapon==="twin")&&!item.classicScoutProjectile&&!item.gaiaMine&&!item.gaiaBomb)addPulseImpact(item,shot);
       else addImpactEffect(item.x,item.y,.8);
-      score+=item.classicScoutProjectile?0:(destroyed?10:3);combatSound(destroyed?"enemy-break":"impact-metal",item.x);
+      score+=item.classicScoutProjectile?0:(destroyed?10:3);combatSound(destroyed?breakCue(item):"impact-metal",item.x);
       hudScoreTarget=score;
       if(destroyed){
         // Más boom: bola doble que antes (los perseguidores ya llevan la suya) y onda de choque.

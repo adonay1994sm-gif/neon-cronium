@@ -774,7 +774,7 @@
         const targetIndex = items.indexOf(target);
         if (targetIndex >= 0) items.splice(targetIndex, 1);
       }
-      combatSound(destroyed ? "enemy-break" : "impact-metal", target.x);
+      combatSound(destroyed ? (typeof breakCue === "function" ? breakCue(target) : "enemy-break") : "impact-metal", target.x);
     } else {
       if (shots.length >= EFFECT_LIMITS.shots) shots.shift();
       shots.push({ x1: player.x, y1: player.y - SHIP_VISUAL.phaserMuzzleOffset, x2: player.x, y2: 90, life: 0.18, duration: 0.18, hit: false, kind: "phaser" });

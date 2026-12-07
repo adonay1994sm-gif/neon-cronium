@@ -386,7 +386,9 @@
       "enemy-phaser":[280,.08,"triangle",.04],"enemy-heavy":[120,.16,"sawtooth",.045],
       "impact-metal":[620,.05,"triangle",.035],"impact-plasma":[180,.04,"square",.025],
       "hull-hit":[95,.22,"sawtooth",.08],"enemy-break":[920,.05,"triangle",.04],
-      "atlas-charge":[135,.28,"triangle",.065],"atlas-collapse":[640,.28,"sine",.06],"boss-laser":[110,.4,"sawtooth",.06]};
+      "atlas-charge":[135,.28,"triangle",.065],"atlas-collapse":[640,.28,"sine",.06],"boss-laser":[110,.4,"sawtooth",.06],
+      "phaser-twin":[760,.06,"triangle",.04],"phaser-scatter":[420,.08,"square",.03],"phaser-needle":[1100,.05,"sine",.035],
+      "shield-hit":[1300,.08,"sine",.035],"rock-break":[90,.25,"sawtooth",.06],"debris-break":[700,.05,"square",.025]};
     if(fallback[cue]){fallbackTones++;tone(...fallback[cue]);}
   }
 

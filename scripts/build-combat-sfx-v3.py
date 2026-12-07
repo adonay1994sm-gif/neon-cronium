@@ -48,17 +48,34 @@ CUES = {
     'enemy-heavy': ([('kenney_laserLarge_000.ogg', 0, .60, 1)], .26, 5, .16, 2),
     # Láser grande del subguardián (antes sonaba la explosión del jefe).
     'boss-laser': ([('tad_doomsday_laser_cannon_medium.wav', 0, 2.6, 1)], .32, 8, 1, 1),
+    # Sonido propio por cosa (propietario, 17/11/2026): cada arma, cada tipo de
+    # destrucción y el escudo. Variantes de los mismos sonidos CC0 (tono y filtro);
+    # la quinta parte de una capa es el filtro de ffmpeg.
+    'phaser-twin': ([('kenney_laser4.mp3', 0, .26, 1, 'asetrate=48000*1.26,aresample=48000'),
+                     ('kenney_laser4.mp3', 0, .26, .7, 'adelay=55,asetrate=48000*1.12,aresample=48000')], .15, 1, .045, 3),
+    'phaser-scatter': ([('rubberduck_cannon_01.ogg', 0, .32, 1, 'highpass=f=180'),
+                        ('kenney_laser4.mp3', 0, .26, .6, 'asetrate=48000*.82,aresample=48000')], .16, 1, .06, 3),
+    'phaser-needle': ([('kenney_laserLarge_000.ogg', 0, .24, 1, 'asetrate=48000*1.7,aresample=48000,highpass=f=600')],
+                      .14, 1, .045, 3),
+    'shield-hit': ([('kenney_forceField_000.ogg', 0, .36, 1, 'asetrate=48000*1.35,aresample=48000'),
+                    ('kenney_impactMetal_002.ogg', 0, .2, .35)], .21, 3, .05, 3),
+    'rock-break': ([('kenney_lowFrequency_explosion_000.ogg', 0, .9, 1, 'asetrate=48000*.78,aresample=48000,lowpass=f=2200'),
+                    ('starninjas_impact_3.ogg', 0, .4, .8, 'asetrate=48000*.7,aresample=48000')], .30, 4, .08, 2),
+    'debris-break': ([('starninjas_impact_3.ogg', 0, .3, 1, 'asetrate=48000*1.25,aresample=48000'),
+                      ('kenney_impactMetal_002.ogg', 0, .3, .5, 'asetrate=48000*1.4,aresample=48000')], .20, 2, .05, 3),
 }
 
 
-def decode(name, start, length):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-t', str(length), '-i', str(SOURCE / name),
+def decode(name, start, length, effect=None):
+    # Con filtro: se decodifica, se filtra y luego se corta al largo pedido.
+    shaping = ['-af', f'aresample={RATE},{effect},atrim=0:{length}'] if effect else ['-t', str(length)]
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', str(SOURCE / name), *shaping,
                           '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype='<f4').astype(np.float64)
 
 
 def render(layers):
-    parts = [decode(name, start, length) * gain for name, start, length, gain in layers]
+    parts = [decode(name, start, length, *effect) * gain for name, start, length, gain, *effect in layers]
     mixed = np.zeros(max(len(part) for part in parts))
     for part in parts:
         mixed[:len(part)] += part
