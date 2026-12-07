@@ -1537,3 +1537,18 @@ body.hardcore-mode .metric-sector small::after{content:" · HC";color:var(--ui-r
 body.flight-mode.atlas-combat .atlas-encounter{height:auto}
 /* El objetivo baja lo que ha crecido la franja del jefe con la barra grande. */
 body.flight-mode.atlas-combat #flightObjective{top:calc(var(--ui-safe-top) + 116px)}
+
+/* Entrada del jefe (dec-narrativa-visual, jefes-entrada-escena): tarjeta pintada,
+   nombre y frase sobre la pantalla oscurecida; dura 2,4 s y se salta tocando. */
+.boss-intro{position:absolute;inset:0;z-index:9;display:none;place-items:center;align-content:center;gap:4px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(circle at 50% 42%,#2a0a0acc 0,#05080fee 62%);text-align:center;touch-action:none}
+.boss-intro.show{display:grid;animation:boss-intro-fade 2.4s ease both}
+.boss-intro img{width:min(86vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:contain;margin-bottom:-22%;
+  filter:drop-shadow(0 0 28px #ff3b2a66);animation:boss-intro-card 2.4s cubic-bezier(.2,.8,.2,1) both}
+.boss-intro b{position:relative;font:900 clamp(26px,8vw,38px)/1 Orbitron,"Exo 2",sans-serif;letter-spacing:.08em;color:#fff1e6;
+  text-shadow:0 0 18px #ff5a3c,0 2px 0 #000}
+.boss-intro span{position:relative;font:600 15px/1.35 "Exo 2",sans-serif;color:#ffcfbf;letter-spacing:.03em}
+@keyframes boss-intro-fade{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes boss-intro-card{0%{transform:scale(1.25);opacity:0}18%{transform:scale(1);opacity:1}100%{transform:scale(.96)}}
+.reduced-effects .boss-intro img{animation:none;filter:none}

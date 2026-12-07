@@ -1,8 +1,8 @@
 {
   "manifestVersion": 2,
   "buildVersion": "7.2.0",
-  "assetCount": 155,
-  "runtimeBytes": 28346227,
+  "assetCount": 157,
+  "runtimeBytes": 28828467,
   "audit": {
     "reviewed": 97,
     "READY": 58,
@@ -2280,6 +2280,38 @@
       "origin": "GPT a petición del propietario (encargo art-ui-hud-v2)",
       "version": 1,
       "use": "Barra del jefe: trozo blanco de la vida recién perdida."
+    },
+    {
+      "id": "boss-card-atlas-v1",
+      "path": "assets/boss_card_atlas_v1.webp",
+      "master": "art-source/enemies/s1-jefes/presentacion_atlas_v1.webp",
+      "dimensions": "720x900",
+      "format": "webp-alpha",
+      "size": 217852,
+      "sha256": "93df8dd423311b2daad04a7cb83813096ee2172597bc5ca61b18cf2922b1864d",
+      "activeRuntime": true,
+      "precache": true,
+      "status": "IN_REVIEW",
+      "artisticAcceptance": "PENDING_OWNER",
+      "origin": "GPT a petición del propietario (encargo camp-art-jefes-presentacion)",
+      "version": 1,
+      "use": "Escena de entrada del jefe: tarjeta de presentación en grande."
+    },
+    {
+      "id": "boss-card-subguardian-v1",
+      "path": "assets/boss_card_subguardian_v1.webp",
+      "master": "art-source/enemies/s1-jefes/presentacion_subguardian_v1.webp",
+      "dimensions": "720x900",
+      "format": "webp-alpha",
+      "size": 264388,
+      "sha256": "2517af3d5ce5c38a17b24bf0161c2bbef44d2f49765c3b6ab4f740af9010831d",
+      "activeRuntime": true,
+      "precache": true,
+      "status": "IN_REVIEW",
+      "artisticAcceptance": "PENDING_OWNER",
+      "origin": "GPT a petición del propietario (encargo camp-art-jefes-presentacion)",
+      "version": 1,
+      "use": "Escena de entrada del jefe: tarjeta de presentación en grande."
     }
   ],
   "project": "NEON CRONIUM"

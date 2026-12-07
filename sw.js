@@ -30,6 +30,8 @@ const CORE = [
   "assets/ui_boss_bar_frame_v1.webp",
   "assets/ui_boss_bar_fill_v1.webp",
   "assets/ui_boss_bar_trail_v1.webp",
+  "assets/boss_card_atlas_v1.webp",
+  "assets/boss_card_subguardian_v1.webp",
   "assets/orbitron_wght_v1.ttf",
   "assets/exo2_latin_wght_v1.woff2",
   "assets/combat_sfx_atlas_v3.m4a",

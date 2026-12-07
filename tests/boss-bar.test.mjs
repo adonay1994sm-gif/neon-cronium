@@ -36,3 +36,33 @@ test('both bosses update the painted bar and the three pieces share one size', (
   // La vida se vacía hacia la derecha: la muesca de furia (70 % del largo) marca el 30 %.
   assert.match(css, /clip-path:inset\(0 3\.2% 0 calc\(13\.3% \+ \(1 - var\(--hp,1\)\) \* 83\.5%\)\)/);
 });
+
+// Entrada del jefe (dec-narrativa-visual): el mundo se para 2,4 s y la tarjeta
+// se apaga al terminar, al pausar o si el jefe ya no está.
+function introHarness(extra = {}) {
+  const classes = new Set();
+  const view = {classList: {remove: name => classes.delete(name), add: name => classes.add(name)}};
+  const sandbox = vm.createContext({$: () => view, subBoss: {}, atlasBoss: null, state: 'playing', ...extra});
+  vm.runInContext(slice('  const BOSS_INTRO_SECONDS', '  function showBossIntro(kind)') +
+    slice('  function endBossIntro()', '  // Barra grande del jefe'), sandbox);
+  vm.runInContext('bossIntroTimer = BOSS_INTRO_SECONDS', sandbox);
+  return {sandbox, classes};
+}
+
+test('the boss intro holds the world for 2.4 s and then lets it run', () => {
+  const {sandbox} = introHarness();
+  let held = 0;
+  while (sandbox.bossIntroHolds(.1)) held++;
+  assert.equal(held, 23);
+  assert.equal(sandbox.bossIntroHolds(.1), false);
+});
+
+test('pausing or losing the boss ends the intro instead of freezing later', () => {
+  for (const extra of [{state: 'paused'}, {subBoss: null}]) {
+    const {sandbox} = introHarness(extra);
+    assert.equal(sandbox.bossIntroHolds(.1), false);
+    assert.equal(vm.runInContext('bossIntroTimer', sandbox), 0);
+  }
+  assert.match(source, /uiSound\("boss-alert"\);\n {4}showBossIntro\("subguardian"\);/);
+  assert.match(source, /uiSound\("boss-alert"\);\n {4}showBossIntro\("atlas"\);/);
+});

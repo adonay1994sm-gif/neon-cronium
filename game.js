@@ -2176,6 +2176,46 @@
   const SUB_BOSS_HIT_RADIUS=95;
   function subBossHolds(){return Boolean(subBoss)&&!subBoss.resolved;}
   function subBossAnchor(){return subBoss&&subBoss.state!=="defeated"?{x:subBoss.x,y:subBoss.y,r:110}:null;}
+  // Entrada del jefe (propietario 01/11, dec-narrativa-visual): el juego se para
+  // un momento, la pantalla se oscurece y el jefe sale en grande con su nombre
+  // y una frase. Tocar la pantalla la salta.
+  const BOSS_INTRO_SECONDS=2.4;
+  const BOSS_INTRO_CARDS={
+    subguardian:{src:"assets/boss_card_subguardian_v1.webp",name:"SUBGUARDIÁN",line:"Cierra el anillo de Gaia."},
+    atlas:{src:"assets/boss_card_atlas_v1.webp",name:"GUARDIAN ATLAS",line:"Defensa autónoma de Gaia. Bloqueo activo."}
+  };
+  let bossIntroTimer=0;
+  function showBossIntro(kind) {
+    const card=BOSS_INTRO_CARDS[kind];
+    if(!card)return;
+    let view=$("bossIntro");
+    if(!view) {
+      view=document.createElement("section");
+      view.id="bossIntro";view.className="boss-intro";view.setAttribute("role","status");
+      view.innerHTML='<img alt=""><b></b><span></span>';
+      view.addEventListener("pointerdown",event=>{event.preventDefault();endBossIntro();});
+      canvas.parentElement.append(view);
+    }
+    view.querySelector("img").src=card.src;
+    view.querySelector("b").textContent=card.name;
+    view.querySelector("span").textContent=card.line;
+    view.classList.remove("show");void view.offsetWidth;view.classList.add("show");
+    bossIntroTimer=BOSS_INTRO_SECONDS;
+  }
+  function endBossIntro() {
+    bossIntroTimer=0;
+    $("bossIntro")?.classList.remove("show");
+  }
+  // Mientras dura, el mundo queda quieto: el bucle llama a update(0).
+  function bossIntroHolds(dt) {
+    if(bossIntroTimer<=0)return false;
+    // Sin jefe o con la partida en pausa, la entrada termina: al volver no queda
+    // el mundo parado detrás de una tarjeta ya apagada.
+    if((!subBoss&&!atlasBoss)||state!=="playing"){endBossIntro();return false;}
+    bossIntroTimer-=dt;
+    if(bossIntroTimer<=0){endBossIntro();return false;}
+    return true;
+  }
   // Barra grande del jefe (propietario 24/10, dec-barra-jefe): arte pintado;
   // la vida se vacía hacia la derecha para que la muesca marque la furia (30 %).
   function setBossBar(health) {
@@ -2230,6 +2270,7 @@
     refillBossBattery();
     spawnAtlasEscorts(4,subBossAnchor());
     uiSound("boss-alert");
+    showBossIntro("subguardian");
     showStoryTransmission("RED ATLAS","Subguardián en línea. El anillo de Gaia queda cerrado.",3.4);
   }
   // Cada jefe empieza con la batería llena, sin aviso (propietario, 15/11/2026):
@@ -2769,6 +2810,7 @@
     ui.goal.textContent = `${collected}/${level().goal}`;
     syncAtlasHud(); refreshClassicFlightBounds(); updateAmmoHud();
     uiSound("boss-alert");
+    showBossIntro("atlas");
     return true;
   }
 
@@ -7621,9 +7663,11 @@
     trackFramePace(frameMs);
     // Holding the action thumb uses the existing simulation owner. Weapon
     // cooldown and the rechargeable battery still decide whether a shot fires.
-    if (state !== "playing") resetGameInput();
+    // Entrada del jefe: el mundo se para (update a 0) mientras sale su tarjeta.
+    const bossIntro = typeof bossIntroHolds === "function" && bossIntroHolds(dt);
+    if (state !== "playing" || bossIntro) resetGameInput();
     else if (fireInput && !ui.fire.disabled) fireManualShot();
-    update(dt);
+    update(bossIntro ? 0 : dt);
     if (!legacyRunning) return;
     const servicing = ui.flightDock?.classList.contains("show");
     signalScoreContext(servicing ? "station" : state === "complete" ? "arrival"
