@@ -1525,3 +1525,15 @@ body.hardcore-mode .metric-sector small::after{content:" · HC";color:var(--ui-r
 @media(max-width:360px){#shipHangar .hangar-weapon-actions{grid-template-columns:1fr}}
 /* Baliza de reaparición dentro de la Forja (02/11/2026): su dibujo pintado. */
 #flightDock .c9-upgrade-art[data-upgrade="beacon"]{background:url("assets/sector_beacon_atlas_v1.webp") 0 0/400% 100% no-repeat}
+
+/* Barra grande del jefe (propietario 24/10, dec-barra-jefe; arte art-ui-hud-v2).
+   La barra <progress> queda para lectores de pantalla; se ve la pintada. */
+.atlas-identity progress,body.flight-mode.atlas-combat .atlas-identity progress{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.boss-bar{grid-column:1/-1;position:relative;display:block;width:100%;max-width:100%;aspect-ratio:1086/120}
+.boss-bar::after{content:"";position:absolute;inset:0;background:url("assets/ui_boss_bar_frame_v1.webp") center/100% 100% no-repeat}
+.boss-bar i{position:absolute;inset:0;background:url("assets/ui_boss_bar_fill_v1.webp") center/100% 100% no-repeat;
+  clip-path:inset(0 3.2% 0 calc(13.3% + (1 - var(--hp,1)) * 83.5%));transition:clip-path .08s linear}
+.boss-bar i.boss-bar-trail{background-image:url("assets/ui_boss_bar_trail_v1.webp");transition:clip-path .5s ease-out .3s}
+body.flight-mode.atlas-combat .atlas-encounter{height:auto}
+/* El objetivo baja lo que ha crecido la franja del jefe con la barra grande. */
+body.flight-mode.atlas-combat #flightObjective{top:calc(var(--ui-safe-top) + 116px)}

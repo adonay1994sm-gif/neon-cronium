@@ -2176,6 +2176,13 @@
   const SUB_BOSS_HIT_RADIUS=95;
   function subBossHolds(){return Boolean(subBoss)&&!subBoss.resolved;}
   function subBossAnchor(){return subBoss&&subBoss.state!=="defeated"?{x:subBoss.x,y:subBoss.y,r:110}:null;}
+  // Barra grande del jefe (propietario 24/10, dec-barra-jefe): arte pintado;
+  // la vida se vacía hacia la derecha para que la muesca marque la furia (30 %).
+  function setBossBar(health) {
+    const value=String(Math.max(0,Math.min(1,Number(health)||0)));
+    const bar=ui.atlasEncounter?.querySelector(".boss-bar");
+    if(bar&&bar.style.getPropertyValue("--hp")!==value)bar.style.setProperty("--hp",value);
+  }
   function showBossHud(name,phase,health,status) {
     if(!ui.atlasEncounter)return;
     ui.atlasEncounter.classList.remove("hidden");
@@ -2186,6 +2193,7 @@
     if(title&&title.textContent!==name)title.textContent=name;
     if(ui.atlasPhase.textContent!==phase)ui.atlasPhase.textContent=phase;
     if(ui.atlasHealth.value!==health)ui.atlasHealth.value=health;
+    setBossBar(health);
     if(ui.atlasStatus.textContent!==status)ui.atlasStatus.textContent=status;
   }
   // Chocar contra un jefe o un subjefe hace mucho daño (propietario, 01/11):
@@ -2704,7 +2712,7 @@
     const mount = document.createElement("section");
     mount.id = "atlasEncounter"; mount.className = "atlas-encounter cockpit-boss-signal hidden";
     mount.setAttribute("aria-label", "Encuentro Guardian Atlas");
-    mount.innerHTML = `<div class="atlas-identity"><b>GUARDIAN ATLAS</b><span id="atlasPhase">CONTENCIÓN ORBITAL</span><progress id="atlasHealth" max="1" value="1" aria-label="Integridad de Guardian Atlas"></progress></div><p id="atlasStatus" role="status">Recupera el CRONIUM antes de cruzar el perímetro.</p>`;
+    mount.innerHTML = `<div class="atlas-identity"><b>GUARDIAN ATLAS</b><span id="atlasPhase">CONTENCIÓN ORBITAL</span><progress id="atlasHealth" max="1" value="1" aria-label="Integridad de Guardian Atlas"></progress><span class="boss-bar" aria-hidden="true"><i class="boss-bar-trail"></i><i class="boss-bar-fill"></i></span></div><p id="atlasStatus" role="status">Recupera el CRONIUM antes de cruzar el perímetro.</p>`;
     canvas.parentElement.append(mount);
     for (const id of ["atlasEncounter", "atlasHealth", "atlasPhase", "atlasStatus"]) ui[id] = $(id);
     syncAtlasHud();
@@ -2773,6 +2781,7 @@
     const health = atlasBoss.hp / atlasBoss.maxHp;
     const phaseLabel = atlasBoss.disabled ? "ENLACE RESTAURADO" : `FASE ${atlasBoss.phase}`;
     if (ui.atlasHealth.value !== health) ui.atlasHealth.value = health;
+    setBossBar(health);
     let layoutChanged = false;
     if (ui.atlasPhase.textContent !== phaseLabel) { ui.atlasPhase.textContent = phaseLabel; layoutChanged = true; }
     let status;

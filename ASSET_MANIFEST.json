@@ -1,8 +1,8 @@
 {
   "manifestVersion": 2,
   "buildVersion": "7.2.0",
-  "assetCount": 152,
-  "runtimeBytes": 28233827,
+  "assetCount": 155,
+  "runtimeBytes": 28346227,
   "audit": {
     "reviewed": 97,
     "READY": 58,
@@ -2232,6 +2232,54 @@
       "origin": "OpenGameArt, Confrontation · Centurion_of_war · CC0 (elegida por el propietario en la sala de escucha)",
       "version": 1,
       "use": "Música en bucle del momento «jefe» (src/game/audio/mood-music.js)"
+    },
+    {
+      "id": "ui-boss-bar-frame-v1",
+      "path": "assets/ui_boss_bar_frame_v1.webp",
+      "master": "art-source/ui/piezas-v2/hud_marco_barra_jefe_v1.webp",
+      "dimensions": "1086x120",
+      "format": "webp-alpha",
+      "size": 32958,
+      "sha256": "d6fb3072eba3af37a2e3989eb759751efc08dfeeb659667be6ac04d6085d99c8",
+      "activeRuntime": true,
+      "precache": true,
+      "status": "IN_REVIEW",
+      "artisticAcceptance": "PENDING_OWNER",
+      "origin": "GPT a petición del propietario (encargo art-ui-hud-v2)",
+      "version": 1,
+      "use": "Barra del jefe: marco con la muesca de furia hacia el 70 %."
+    },
+    {
+      "id": "ui-boss-bar-fill-v1",
+      "path": "assets/ui_boss_bar_fill_v1.webp",
+      "master": "art-source/ui/piezas-v2/hud_relleno_jefe_v1.webp",
+      "dimensions": "1086x120",
+      "format": "webp-alpha",
+      "size": 31156,
+      "sha256": "0eb9df154ef244eb7b9a71effb53a7bde69deeee83831c5a1582c9b6d503ae36",
+      "activeRuntime": true,
+      "precache": true,
+      "status": "IN_REVIEW",
+      "artisticAcceptance": "PENDING_OWNER",
+      "origin": "GPT a petición del propietario (encargo art-ui-hud-v2)",
+      "version": 1,
+      "use": "Barra del jefe: relleno rojo de la vida."
+    },
+    {
+      "id": "ui-boss-bar-trail-v1",
+      "path": "assets/ui_boss_bar_trail_v1.webp",
+      "master": "art-source/ui/piezas-v2/hud_relleno_jefe_blanco_v1.webp",
+      "dimensions": "1086x120",
+      "format": "webp-alpha",
+      "size": 48286,
+      "sha256": "a2044c887a1976643cdd3de17149e3fcb29c81b9ec87560ef818db4941d7902e",
+      "activeRuntime": true,
+      "precache": true,
+      "status": "IN_REVIEW",
+      "artisticAcceptance": "PENDING_OWNER",
+      "origin": "GPT a petición del propietario (encargo art-ui-hud-v2)",
+      "version": 1,
+      "use": "Barra del jefe: trozo blanco de la vida recién perdida."
     }
   ],
   "project": "NEON CRONIUM"

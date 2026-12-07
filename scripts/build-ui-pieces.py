@@ -12,6 +12,9 @@ art-ui-ventanas-piezas-v2) y escribe en assets/:
   ui_toggle_off_v1.webp, ui_toggle_on_v1.webp, ui_select_v1.webp y
   ui_separator_v1.webp: los controles de ajustes (encargo
   art-ui-ajustes-piezas-v2).
+- ui_boss_bar_frame_v1.webp, ui_boss_bar_fill_v1.webp y
+  ui_boss_bar_trail_v1.webp: barra grande del jefe (encargo art-ui-hud-v2),
+  recortadas con la misma caja para que encajen una sobre otra.
 Crea o actualiza sus entradas en ASSET_MANIFEST.json.
 Reproducible: mismas entradas, mismas salidas.
 Uso: python3 scripts/build-ui-pieces.py
@@ -54,7 +57,17 @@ ENTRIES = {
                           'Ajustes: casilla de selector con flecha.'),
     'ui_separator_v1.webp': ('ui-separator-v1', 'ajustes_separador_v1.webp', 'art-ui-ajustes-piezas-v2',
                              'Ajustes: separador entre filas.'),
+    'ui_boss_bar_frame_v1.webp': ('ui-boss-bar-frame-v1', 'hud_marco_barra_jefe_v1.webp', 'art-ui-hud-v2',
+                                  'Barra del jefe: marco con la muesca de furia hacia el 70 %.'),
+    'ui_boss_bar_fill_v1.webp': ('ui-boss-bar-fill-v1', 'hud_relleno_jefe_v1.webp', 'art-ui-hud-v2',
+                                 'Barra del jefe: relleno rojo de la vida.'),
+    'ui_boss_bar_trail_v1.webp': ('ui-boss-bar-trail-v1', 'hud_relleno_jefe_blanco_v1.webp', 'art-ui-hud-v2',
+                                  'Barra del jefe: trozo blanco de la vida recién perdida.'),
 }
+
+# Caja común de las tres piezas de la barra del jefe (el canal del marco va
+# de x 289 a 2102): misma caja, mismo encaje.
+BOSS_BAR_BOX = (0, 240, 2172, 480)
 
 
 def trimmed(image):
@@ -73,6 +86,12 @@ def boxed(image, size):
     canvas = Image.new('RGBA', size, (0, 0, 0, 0))
     canvas.alpha_composite(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2))
     return canvas
+
+
+def boss_bar(image):
+    canvas = Image.new('RGBA', (2172, image.height), (0, 0, 0, 0))
+    canvas.alpha_composite(image.crop((0, 0, min(2172, image.width), image.height)))
+    return canvas.crop(BOSS_BAR_BOX).resize((1086, 120), Image.LANCZOS)
 
 
 def icon_sheet(sheet):
@@ -102,6 +121,9 @@ def build():
         'ui_toggle_on_v1.webp': boxed(load('ajustes_interruptor_encendido_v1.webp'), (192, 56)),
         'ui_select_v1.webp': fit(load('ajustes_selector_v1.webp'), (640, 640)),
         'ui_separator_v1.webp': fit(load('ajustes_separador_v1.webp'), (900, 900)),
+        'ui_boss_bar_frame_v1.webp': boss_bar(load('hud_marco_barra_jefe_v1.webp')),
+        'ui_boss_bar_fill_v1.webp': boss_bar(load('hud_relleno_jefe_v1.webp')),
+        'ui_boss_bar_trail_v1.webp': boss_bar(load('hud_relleno_jefe_blanco_v1.webp')),
     }
     for name, image in pieces.items():
         image.save(OUT / name, 'WEBP', quality=88, alpha_quality=100, method=6)
