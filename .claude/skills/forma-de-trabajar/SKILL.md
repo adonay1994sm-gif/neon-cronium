@@ -256,6 +256,10 @@ Se añaden cada 3 días (tarea programada) y cuando él corrige algo. Va una
 línea por aprendizaje, con fecha, y lo más nuevo arriba. Si un aprendizaje
 cambia una regla de arriba, se edita la regla y aquí se deja constancia.
 
+- 07/12/2026: no esperó la captura de diagnóstico que le pedí: «Arregla el
+  audio y integramos». Si un arreglo depende de datos suyos que no llegan,
+  actúa con la mejor hipótesis comprobable (releer bien su queja: era «un
+  sonido por cosa», no «audio roto»), integra y dile qué probar.
 - 17-18/11/2026: prueba en la **app de TestFlight**, no en el enlace web.
   Antes de diagnosticar un fallo, pregunta dónde lo vio. Mis pruebas en
   Chromium no reproducen el audio del iPhone (no decodifica AAC): no des un
